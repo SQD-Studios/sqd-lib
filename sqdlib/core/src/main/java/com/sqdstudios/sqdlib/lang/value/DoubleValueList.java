@@ -45,9 +45,9 @@ public class DoubleValueList<T, E> implements List<DoubleValue<T, E>> {
             DoubleValue.ValueType i = doubleValue.contains(object);
             if (i != null) {
                 if (i == DoubleValue.ValueType.FIRST) {
-                    return doubleValue.secondValue;
+                    return doubleValue.getSecond();
                 } else if (i == DoubleValue.ValueType.SECOND) {
-                    return doubleValue.firstValue;
+                    return doubleValue.getFirst();
                 }
             }
         }

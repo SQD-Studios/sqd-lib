@@ -2,15 +2,11 @@ rootProject.name = "sqd-lib"
 
 pluginManagement {
     repositories {
-        maven {
-            name = "Fabric"
-            url = uri("https://maven.fabricmc.net/")
-        }
+        maven("https://maven.fabricmc.net/")
         mavenCentral()
         gradlePluginPortal()
     }
 }
-
 fun importProjectsIn(folder: File) {
     val name = folder.name
     rootDir.resolve(name).listFiles { it.isDirectory }?.forEach {

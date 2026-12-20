@@ -53,11 +53,9 @@ public class SimpleDialog {
      * @param content  The label shown next to the text field
      * @param callback Called with the player's input, or null on discard
      */
-    @SuppressWarnings("all")
     public static void getInput(@NonNull Component title, @NonNull Player player, @NonNull String key, @NonNull Component content, @Nullable String defaultValue, @NonNull Consumer<String> callback) {
-        if (key == null || key.isBlank()) return;
+        if (key.isBlank()) return;
 
-        // Sanitize: lowercase, replace invalid chars with underscores
         final String safeKey = key.toLowerCase().replaceAll("[^a-z0-9_\\-.]", "_");
 
         Dialog dialog = Dialog.create(builder ->
