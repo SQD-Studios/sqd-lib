@@ -1,13 +1,12 @@
 package com.sqdstudios.sqdlib.paper.util;
 
+import com.sqdstudios.sqdlib.paper.config.ConfigUpgrader;
 import com.sqdstudios.sqdlib.util.log.LogType;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.Plugin;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStreamReader;
+import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -19,6 +18,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * @see ConfigUtil#loadOrAdapt(Plugin, String, List)
  * @see ConfigUtil#loadOrAdapt(Plugin, String)
  */
+@NullMarked
 @SuppressWarnings("unused")
 public final class ConfigUtil {
 
@@ -37,7 +37,7 @@ public final class ConfigUtil {
      * @param missedKeys The keys to skip when merging the keys
      * @return The loaded {@link YamlConfiguration}
      */
-    public static @NonNull YamlConfiguration loadOrAdapt(@NonNull Plugin plugin, @NonNull String fileName, @NonNull List<String> missedKeys) {
+    public static YamlConfiguration loadOrAdapt(Plugin plugin, String fileName, List<String> missedKeys) {
         File file = new File(plugin.getDataFolder(), fileName);
         if (!file.exists()) {
             plugin.saveResource(fileName, false);
@@ -87,7 +87,7 @@ public final class ConfigUtil {
      * @param fileName The name of the file (With the {@code .yml} extension included)
      * @return The loaded {@link YamlConfiguration}
      */
-    public static @NonNull YamlConfiguration loadOrAdapt(@NonNull Plugin plugin, @NonNull String fileName) {
+    public static YamlConfiguration loadOrAdapt(Plugin plugin, String fileName) {
         File file = new File(plugin.getDataFolder(), fileName);
         if (!file.exists()) {
             plugin.saveResource(fileName, false);
@@ -128,11 +128,35 @@ public final class ConfigUtil {
      * @param fileName The name of the file (With the {@code .yml} extension included)
      * @return The loaded {@link YamlConfiguration}
      */
-    public static @NonNull YamlConfiguration loadDataFile(@NonNull Plugin plugin, @NonNull String fileName) {
+    public static YamlConfiguration loadDataFile(Plugin plugin, String fileName) {
         File file = new File(plugin.getDataFolder(), fileName);
         if (!file.exists()) {
             plugin.saveResource(fileName, false);
         }
         return YamlConfiguration.loadConfiguration(file);
+    }
+
+    /**
+     * Loads a configuration file, and if it is an older version from the one bundled with the plugin, calls the config upgrader to upgrade it
+     *
+     * @param plugin   The plugin instance
+     * @param fileName The name of the file (With the {@code .yml} extension included)
+     * @return The loaded {@link YamlConfiguration}
+     */
+    public static YamlConfiguration loadOrUpgrade(Plugin plugin, String fileName, ConfigUpgrader configUpgrader) {
+        YamlConfiguration config = loadDataFile(plugin, fileName);
+
+        InputStream resource = plugin.getResource(fileName);
+        if (resource != null) {
+            Reader reader = new InputStreamReader(resource);
+            YamlConfiguration defaultConfig = YamlConfiguration.loadConfiguration(reader);
+
+            int currentVer = config.getInt("version");
+            if (defaultConfig.getInt("version") > currentVer) {
+                configUpgrader.upgrade(config, currentVer);
+            }
+        }
+
+        return config;
     }
 }
