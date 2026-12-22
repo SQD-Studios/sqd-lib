@@ -83,7 +83,7 @@ public interface InternalUpdater {
                                 ? Integer.parseInt(latestParts[i])
                                 : 0;
             } catch (NumberFormatException e) {
-                return false;
+                return !current.equals(latest);
             }
             if (latestValue > currentValue) {
                 return true;
