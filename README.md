@@ -43,9 +43,9 @@ plugins {
 }
 
 dependencies {
-    // Replace 3.2.0-BETA with the latest version, and you can replace "paper", with the following platforms:
+    // Replace 4.1.2 with the latest version, and you can replace "paper", with the following platforms:
     // velocity, bungee, spigot
-    implementation("com.sqdstudios.sqdlib:sqdlib-paper:3.2.0-BETA")
+    implementation("com.sqdstudios.sqdlib:sqdlib-paper:4.1.2")
 }
 
 tasks {
@@ -62,8 +62,8 @@ tasks {
 
 ```kotlin
 dependencies {
-    // Replace 3.2.0-BETA with the latest version
-    implementation("com.sqdstudios.sqdlib:sqdlib-fabric:3.2.0-BETA")
+    // Replace 4.1.2 with the latest version
+    implementation("com.sqdstudios.sqdlib:sqdlib-fabric:4.1.2")
 }
 ```
 
@@ -91,9 +91,9 @@ found exceptions
 
 ```kotlin
 dependencies {
-    // Replace 3.2.0-BETA with the latest version, and you can replace "paper", with the following platforms:
+    // Replace 4.1.2 with the latest version, and you can replace "paper", with the following platforms:
     // velocity, bungee, spigot
-    compileOnly("com.sqdstudios.sqdlib:sqdlib-paper:3.2.0-BETA")
+    compileOnly("com.sqdstudios.sqdlib:sqdlib-paper:4.1.2")
 }
 ```
 
@@ -101,8 +101,8 @@ dependencies {
 
 ```kotlin
 dependencies {
-    // Replace 3.2.0-BETA with the latest version
-    compileOnly("com.sqdstudios.sqdlib:sqdlib-fabric:3.2.0-BETA")
+    // Replace 4.1.2 with the latest version
+    compileOnly("com.sqdstudios.sqdlib:sqdlib-fabric:4.1.2")
 }
 ```
 

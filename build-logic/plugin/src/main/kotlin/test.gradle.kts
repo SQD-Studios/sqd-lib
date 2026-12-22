@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "com.sqdstudios.sqdlib"
-version = "4.1.1"
+version = "4.1.2"
 
 repositories {
     maven("https://repo.papermc.io/repository/maven-public/")
@@ -11,7 +11,7 @@ repositories {
     maven("https://jitpack.io")
     maven("https://hub.spigotmc.org/nexus/content/groups/public/")
     maven("https://maven.chamosmp.net/releases")
-    maven ("https://eldonexus.de/repository/maven-public/")
+    maven("https://eldonexus.de/repository/maven-public/")
     mavenCentral()
 }
 
