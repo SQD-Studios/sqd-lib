@@ -51,6 +51,6 @@ public class TestPlugin extends JavaPlugin implements Listener {
     }
 
     public DoubleValue<String, String> getDoubleValue() {
-        return DoubleValue.of(null, null);
+        return new DoubleValue<>(null, null);
     }
 }
