@@ -21,8 +21,6 @@ waterfall = "1.21"
 
 vault = "1.7.1"
 placeholderapi = "2.12.3"
-strokk-commands = "2.3.3"
-
 
 [libraries]
 
@@ -40,9 +38,6 @@ bukkitconfig = { module = "com.sqdstudios.bukkit.configuration:config-api", vers
 snakeyaml = { module = "org.yaml:snakeyaml", version.ref = "snakeyaml" }
 adventure-mod = { module = "net.kyori:adventure-platform-fabric", version.ref = "mod-platform" }
 adventure-minimessage = { module = "net.kyori:adventure-text-minimessage", version.ref = "adventure" }
-
-strokk-paper = { module = "net.strokkur.commands:annotations-paper", version.ref = "strokk-commands" }
-strokk-paper-proccesor = { module = "net.strokkur.commands:processor-paper", version.ref = "strokk-commands" }
 
 [plugins]
 
