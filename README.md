@@ -12,11 +12,10 @@ really going to affect your jar output
 ## Using as an administrator
 
 If you have a plugin which _**clearly states you need**_ to have SQDLib installed for it to work, where can you download
-it? Well you can get it from either _Modrinth (Not yet approved)_
+it? Well you can get it from either [Modrinth](https://modrinth.com/plugin/sqd-lib)
 or [GitHub Releases](https://github.com/SQD-Studios/sqd-lib/releases). Warning though because SQDLib changes a lot, very
-fast
-that can do it that 1 version works while the other just breaks all the plugins which may use an older or newer version
-of SQDLib.
+fast that can do it that 1 version works while the other just breaks all the plugins which may use an older or newer
+version of SQDLib.
 
 ## Developing with SQDLib
 
